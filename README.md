@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats. Commits 73, PRs 0, Issues 0, Stars 1, Repos 12." width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages by bytes. Python 71%, C# 12%, JavaScript 8%, TypeScript 3%, HTML 3%, Other 3%." width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats. Commits 75, PRs 0, Issues 0, Stars 1, Repos 12." width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages by bytes. Python 70%, C# 12%, JavaScript 9%, TypeScript 3%, HTML 3%, Other 3%." width="49%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 85 total. Current streak: 1 days (2026-12-24). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 87 total. Current streak: 1 days (2026-12-24). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
 </p>
 
 <p align="center">
@@ -44,4 +44,3 @@
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main — Everything up-to-date" width="100%"></picture>
 </p>
-# duc29122005-art
