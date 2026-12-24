@@ -8,7 +8,7 @@ import { pixelName } from './pixels.mjs';
 const here = new URL('.', import.meta.url);
 const config = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
 const name = config.name.normalize('NFC');
-if (!name.trim() || [...name.toUpperCase()].length > 8) throw new Error('Set a header name of 1–8 letters.');
+if (!name.trim() || [...name.replaceAll(' ', '')].length > 9) throw new Error('Set a header name of 1–9 letters.');
 if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(config.username)) throw new Error('Set a valid GitHub username.');
 if (!Array.isArray(config.stack) || config.stack.length > 16 || config.projects.length !== 4 || config.about.length !== 4) {
   throw new Error('Configure up to 16 tools, four projects and four about entries.');
@@ -22,9 +22,35 @@ const github = real ? data : sample;
 const photo = await portrait(config.photo);
 const letters = pixelName(name);
 const palette = {
+  light: { card: '#F2F7FC', border: '#CDDDEE', text: '#0C2441', muted: '#4C6682', ink: '#0649AB', square: ['#E2ECF7', '#A6CBFA', '#5B9DF2', '#1264DB', '#073D99'], photo: ['#072D78', '#0649AB', '#105CCB', '#1264DB', '#3488F0', '#5B9DF2', '#A6CBFA'] },
+  dark: { card: '#0B192B', border: '#213852', text: '#EDF6FF', muted: '#94B0CD', ink: '#80C5FF', square: ['#142841', '#173C79', '#245DBB', '#327FFD', '#80C5FF'], photo: ['#12346D', '#19489B', '#245DBB', '#286EEF', '#439CFF', '#80C5FF', '#BBE1FF'] }
+};
+const redPalette = {
   light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', muted: '#7A5E5A', ink: '#9A0B10', square: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'], photo: ['#67090D', '#9A0B10', '#BB1217', '#E1141A', '#EB544C', '#F08A80', '#F7C6BF'] },
   dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', muted: '#A98F8B', ink: '#FF5A5E', square: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'], photo: ['#4B0B0F', '#6E1014', '#9A1218', '#C01720', '#E4262D', '#FF5A5E', '#FF9996'] }
 };
+const greenPalette = {
+  light: { card: '#F1F8F3', border: '#CBE5D2', text: '#103721', muted: '#466757', ink: '#0B763D', square: ['#E2F1E6', '#A9DFB7', '#59BD7D', '#14904E', '#075D2E'], photo: ['#064921', '#0B763D', '#108744', '#14904E', '#35A960', '#59BD7D', '#A9DFB7'] },
+  dark: { card: '#0B2015', border: '#1E3B2A', text: '#F0FFF3', muted: '#98BAA4', ink: '#73E29B', square: ['#142F1F', '#145230', '#1F8347', '#25B362', '#73E29B'], photo: ['#12462B', '#186438', '#1F8347', '#219957', '#40CB78', '#73E29B', '#B0F7C9'] }
+};
+
+function colorCycle(theme) {
+  const colors = new Map();
+  for (const key of Object.keys(redPalette[theme])) {
+    const blue = [palette[theme][key]].flat();
+    const red = [redPalette[theme][key]].flat();
+    const green = [greenPalette[theme][key]].flat();
+    blue.forEach((color, index) => colors.set(color, [red[index], green[index]]));
+  }
+  const redLanguages = [redPalette[theme].square[3], '#C47DDE', '#D39C42', '#5166BA', '#0D927C', '#9E7A86'];
+  const greenLanguages = [greenPalette[theme].square[3], '#C56F4C', '#2C83D5', '#9F5FD2', '#DFB83E', '#70898B'];
+  languageColors.forEach((color, index) => colors.set(color, [redLanguages[index], greenLanguages[index]]));
+  const entries = [...colors].map(([blue, [red, green]], index) => ({ blue, red, green, variable: `--tone-${index}` }));
+  const declarations = entries.map(({ blue, variable }) => `@property ${variable}{syntax:"&lt;color&gt;";inherits:true;initial-value:${blue}}
+[fill="${blue}"]{fill:var(${variable},${blue})}[stroke="${blue}"]{stroke:var(${variable},${blue})}`).join('\n');
+  const frame = color => entries.map(entry => `${entry.variable}:${entry[color]}`).join(';');
+  return `${declarations}\n:root{animation:color-cycle 38.4s steps(1,end) infinite}\n@keyframes color-cycle{0%,100%{${frame('blue')}}33.333333%{${frame('red')}}66.666667%{${frame('green')}}}\n@media(prefers-reduced-motion:reduce){:root{animation:none!important;${frame('blue')}}}`;
+}
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const format = new Intl.NumberFormat('en-US').format;
 const rect = (x, y, width, height, fill, radius = 0, extra = '') => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" ${extra}/>`;
@@ -92,16 +118,18 @@ function icon(label, x, y, size, color) {
 
 const styles = `
 text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
-.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
-.pop{animation-name:pop}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.name{animation-name:pop}.highlight{animation-name:highlight}.sweep{animation-name:sweep;opacity:0}
-@keyframes pop{0%,100%{opacity:0;transform:scale(.68)}7%,91%{opacity:1;transform:scale(1)}}
-@keyframes drop{0%,100%{opacity:0;transform:translateY(-12px)}8%,90%{opacity:1;transform:translateY(0)}}
-@keyframes flip{0%,100%{opacity:0;transform:scaleX(.06)}8%,91%{opacity:1;transform:scaleX(1)}}
-@keyframes draw{0%,100%{opacity:0;transform:scaleY(.02)}19%,91%{opacity:1;transform:scaleY(1)}}
-@keyframes done{0%,100%{opacity:0}8%,90%{opacity:1}}
-@keyframes highlight{0%,100%{opacity:0}5%,91%{opacity:1}}
-@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}22%{opacity:.7}36%,100%{opacity:0;transform:translateX(var(--span))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop{animation-name:pop}rect.pop,.name,.highlight{animation-name:cell}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.sweep{animation-name:sweep;opacity:0}.spark{animation-name:spark;opacity:0}.commit-row{animation-name:commit-row}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.55)}5%,78%{opacity:1;transform:scale(1)}}
+@keyframes cell{0%,84%,100%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.18)}9%,78%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-26px)}5%{opacity:1;transform:translateY(2px)}9%,78%{opacity:1;transform:translateY(0)}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:scaleX(.04)}5%,78%{opacity:1;transform:scaleX(1)}}
+@keyframes draw{0%,84%,100%{opacity:0;transform:scaleY(.02)}5%,78%{opacity:1;transform:scaleY(1)}}
+@keyframes commit-row{0%,84%,100%{opacity:0;transform:translateX(-9px)}5%,78%{opacity:1;transform:translateX(0)}}
+@keyframes done{0%,84%,100%{opacity:0}8%,78%{opacity:1}}
+@keyframes spark{0%,23%,100%{opacity:0;transform:scale(.5)}4%,12%{opacity:1;transform:scale(1)}}
+@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}24%{opacity:.9}36%,100%{opacity:0;transform:translateX(var(--span))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.spark{display:none}}
 `;
 const cards = [];
 function card(id, width, height, alt, draw, link = '') {
@@ -118,11 +146,13 @@ card('header', 1280, 420, `${name} (@${config.username}) — ${config.role} · $
   const pitch = Math.min(17, Math.floor(790 / ([...name].length * 6 + 2)));
   const columns = Math.floor(790 / pitch);
   const lit = letters.map(([x, y]) => square(gx + (x + 1) * pitch, gy + y * pitch, pitch - 3, p.square[4]));
-  const nameCells = lit.map((cell, index) => animate(cell, 0.34 + letters[index][0] * 0.042, 'name')).join('');
+  const nameCells = lit.map((cell, index) => animate(cell, 0.24 + letters[index][0] * 0.026, 'name')).join('');
   const field = Array.from({ length: columns * 11 }, (_, index) => {
     const shade = random(index + 713);
-    return square(gx + index % columns * pitch, gy + Math.floor(index / columns) * pitch, pitch - 3,
-      p.square[shade > 0.96 ? 2 : shade > 0.83 ? 1 : 0]);
+    const x = gx + index % columns * pitch;
+    const y = gy + Math.floor(index / columns) * pitch;
+    return square(x, y, pitch - 3, p.square[shade > 0.86 ? 1 : 0]) + (shade > 0.86
+      ? square(x, y, pitch - 3, p.square[shade > 0.97 ? 4 : 2], motion('spark', (index % columns) * 0.012)) : '');
   }).join('');
   const face = photo.map((shade, index) => {
     const x = index % 40, y = Math.floor(index / 40);
@@ -148,15 +178,16 @@ const aboutAlt = about.map(({ message, date }) => `${message}${date ? ` (${date}
 card('about', 1280, 310, `About — git log, newest first. ${aboutAlt}`, api => {
   const { t, p } = api;
   return section(api, 'About', 'git log --graph') + rect(38, 90, 1204, 185, p.square[0], 5)
-    + rect(61, 111, 2, 137, p.square[2], 0, motion('draw'))
+    + about.slice(1).map((_, index) => rect(61, 116 + index * 43, 2, 43, p.square[2], 0,
+      motion('draw', (index + 1) * 0.37))).join('')
     + about.map(({ message, date }, index) => {
       const y = 120 + index * 43;
       const hash = createHash('sha256').update(message).digest('hex').slice(0, 7);
       const max = index === 0 ? 675 : 891;
       return animate(square(56, y - 10, 12, p.ink) + t(86, y, hash, 19, p.ink)
         + (index === 0 ? t(187, y, '(HEAD -> main)', 19, p.ink) : '')
-        + t(index === 0 ? 365 : 187, y, message, fit(message, 19, max))
-        + t(1217, y, date || '—', 18, p.muted, 'text-anchor="end"'), index * 0.37);
+        + t(index === 0 ? 365 : 187, y, message, fit(message, 19, max), p.ink)
+        + t(1217, y, date || '—', 18, p.muted, 'text-anchor="end"'), index * 0.37, 'commit-row');
     }).join('');
 });
 
@@ -194,14 +225,14 @@ card('stats', 630, 382, `GitHub stats. ${statsAlt}. ${sampleLabel}`.trim(), api 
 
 const shares = languageShares(github.languages);
 const languageAlt = shares.map(({ name, squares }) => `${name} ${squares}%`).join(', ');
-const languageColors = ['#E1141A', '#D47D29', '#735AC4', '#2C9784', '#587DBF', '#7E646B'];
+const languageColors = ['#327FFD', '#D99A35', '#8669CC', '#279D8A', '#83AE43', '#8194A8'];
 card('languages', 630, 382, `Languages by bytes. ${languageAlt || 'No language data'}. ${sampleLabel}`.trim(), api => {
   const { t, p } = api;
   const fills = shares.flatMap(({ squares }, index) => Array(squares).fill(languageColors[index]));
   return section(api, 'Languages', sampleLabel, 630) + t(36, 80, 'Share of code by bytes', 17, p.muted)
     + Array.from({ length: 100 }, (_, index) => {
       const x = 36 + index % 10 * 25, y = 105 + Math.floor(index / 10) * 25;
-      return square(x, y, 20, p.square[0]) + (fills[index] ? square(x, y, 20, fills[index], motion('pop', index * 0.021)) : '');
+      return square(x, y, 20, p.square[0]) + (fills[index] ? square(x, y, 20, fills[index], motion('pop', index * 0.019)) : '');
     }).join('')
     + shares.map(({ name, squares }, index) => {
       const y = 132 + index * 37;
@@ -238,9 +269,9 @@ card('streak', 1280, 322, `Contribution streak. ${format(github.totalContributio
     }
     const i = longestIndex.get(day.date);
     const highlight = i === undefined ? '' : square(x, y, 13, p.ink,
-      `${motion('highlight', 1.65 + i * 1.85 / longest.length)} stroke="${p.text}" stroke-width=".7"`);
+      `${motion('highlight', 1.25 + i * 0.65 / longest.length)} stroke="${p.text}" stroke-width=".7"`);
     return label + square(x, y, 13, p.square[0]) + (day.contributionCount > 0
-      ? square(x, y, 13, color, motion('pop', column * 0.024)) + highlight : '');
+      ? square(x, y, 13, color, motion('pop', column * 0.01)) + highlight : '');
   }).join('');
   return section(api, 'Contribution streak', sampleLabel) + calendar
     + ['Mon', 'Wed', 'Fri'].map((label, index) => t(38, y0 + (index * 2 + 1) * pitch + 11, label, 14, p.muted)).join('')
@@ -263,7 +294,6 @@ for (const [index, project] of config.projects.entries()) {
   card(`project-${index + 1}`, 630, 240, `${repo} — ${description} ${language}. ${tags.join(', ')}`, api => {
     const { t, p } = api;
     const rows = wrap(description, 47);
-    const color = github.languages.find(entry => entry.name === language)?.color;
     let tagX = 36;
     const tagTiles = tags.map(tag => {
       const label = trim(tag, 18);
@@ -275,25 +305,25 @@ for (const [index, project] of config.projects.entries()) {
     return square(36, 29, 13, p.ink) + t(59, 42, repo, fit(repo, 26, 490), p.text, 'font-weight="700"')
       + `<path d="M579 42l14-14m-12 0h12v12" stroke="${p.ink}" stroke-width="2" fill="none"/>`
       + animate(rows.slice(0, 3).map((line, row) => t(36, 79 + row * 22, row === 2 && rows.length > 3 ? trim(`${line}…`, 47) : line, 18, p.muted)).join(''), 0.24)
-      + animate(`<circle cx="42" cy="151" r="5" fill="${/^#[\da-f]{6}$/i.test(color ?? '') ? color : p.ink}"/>` + t(57, 157, language, 17), 0.42)
+      + animate(`<circle cx="42" cy="151" r="5" fill="${p.ink}"/>` + t(57, 157, language, 17), 0.42)
       + tagTiles.map((tile, i) => animate(tile, 0.56 + i * 0.16)).join('');
   }, link);
 }
 
-const linkNames = ['Instagram', 'GitHub', 'LinkedIn', 'Email'];
+const linkNames = ['Instagram', 'GitHub', 'LinkedIn', 'Facebook', 'Email'];
 for (const label of linkNames) {
   const link = config.links[label] ?? '';
-  card(`link-${label.toLowerCase()}`, 294, 86, link ? label : `${label} (not set)`, ({ t, p }) => {
+  card(`link-${label.toLowerCase()}`, 244, 86, link ? label : `${label} (not set)`, ({ t, p }) => {
     return animate(icon(label, 23, 24, 36, p.ink) + t(77, link ? 52 : 40, label, 23, p.text, 'font-weight="700"'), 0.11, 'flip')
-      + (link ? square(253, 38, 9, p.square[3], motion('pop', 0.48)) : t(77, 63, 'Not set', 15, p.muted));
+      + (link ? square(218, 38, 9, p.square[3], motion('pop', 0.48)) : t(77, 63, 'Not set', 15, p.muted));
   }, link);
 }
 
 card('footer', 1280, 153, 'git push origin main — Everything up-to-date', ({ t, p }) => {
   return t(38, 53, '$ git push origin main', 23, p.text, 'font-weight="700"') + Array.from({ length: 40 }, (_, index) => {
     const x = 39 + index * 20;
-    return square(x, 92, 15, p.square[0]) + square(x, 92, 15, p.square[1 + Math.floor(index / 10)], motion('pop', index * 0.041));
-  }).join('') + animate(t(865, 108, 'Everything up-to-date', 23, p.muted), 2.36, 'done');
+    return square(x, 92, 15, p.square[0]) + square(x, 92, 15, p.square[1 + Math.floor(index / 10)], motion('pop', index * 0.026));
+  }).join('') + animate(t(865, 108, 'Everything up-to-date', 23, p.muted), 1.75, 'done');
 });
 
 function safeLink(link) {
@@ -315,7 +345,7 @@ await Promise.all(cards.flatMap(spec => Object.entries(palette).map(async ([them
   const font = await embeddedFont(glyphs);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="title">
 <title id="title">${escape(alt)}</title>
-<style>${font}${styles}</style>
+<style>${font}${styles}${colorCycle(theme)}</style>
 ${rect(1, 1, width - 2, height - 2, p.card, 8, `stroke="${p.border}" stroke-width="2"`)}
 ${body}
 </svg>\n`;
@@ -323,7 +353,7 @@ ${body}
 })));
 
 const full = [100];
-const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full], [7, 49, 49], [9, 49, 49], [11, 23, 23, 23, 23], [15, ...full]];
+const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full], [7, 49, 49], [9, 49, 49], [11, 19, 19, 19, 19, 19], [16, ...full]];
 const readme = rows.map(([index, ...widths]) => `<p align="center">\n${widths.map((width, offset) => {
   const spec = cards[index + offset];
   const path = `profile/cards/${spec.id}`;

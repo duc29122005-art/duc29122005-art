@@ -1,23 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 86" width="294" height="86" role="img" aria-labelledby="title">
-<title id="title">Email (not set)</title>
-<style>@font-face{font-family:JetBrains Mono;src:url(data:font/woff2;base64,d09GMgABAAAAAAUAABAAAAAACbwAAASlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVF4AdBEICocUhXELIAABNgIkAzwEIAWEPgcgDAcb3wfILgbs1uIjJpMmMVkaZr2bvcrT7Wk8FHOfbzf5lOTuCsyqCtghWJJk810BhaoxCOM7vtUkJNAPefovTadkRttBTCqnYtoR2ZeOEs7geew+xNu2D0/e/lHFKsRoOjuEZLC7L/7+B2iHnf+FZcffr/SPrS8tVtoCLS15FL0NquzLAjqC425qjwRsPjux01tqF+CdUP72qgQaQCqEjtDTFyqNEKjMkgzZIVLoIVAJ/wWByiYklmR/ziWa6YdQxCFKzgHsbxlqsXdcGvD2QiACoZyhT+xKwdxR5jFkM6+86c0A9q8fZ6AsWgCSgUYwbLpvG4B3MA9TzM5PUfx5SAEHkIf/DMglrMcwj58Q+hKToFiEda2jk0GA85fpXiRMWCKWv0LIGAeAQIGMMu4jX0Hi/eIMQHwAx1AcrIsZz3buN8OhSvMIqdDadOkzgPkvHvRiI0s6cd1Rh+xvhdtndwEW/f5rDEaY871RYipAnAEwDZikWSPlfxYaTOVjjtRMSMETMWxsWWRoYVQw3hnRiLBEcNv16b0+H4LWZXVmz/Q05OG1PmT1w/EYXmytJmMzD19nkFVUU1dNGdfNIEh1c0N76LU+H4IMReXToNFa0bnS8Cm1Ias/s3IwUkddRNmRrI1oqiBbtg3Hz8yqp62e3Ne/oc5ZZGZVDDO2No10gr3VyzVHoxqMYSIV3zPx+oWs7lVG383LbxkX21uxvEygLZUGuwi0ihWqwFJHcrOqbAPu4s0byOqBr2vQSuvj45T8dY42B5VTYP206PlgPFvC0mTsNQHh2WAc+gQy98LvgclrVii9JsPZ6vIHNaVEDmkNFI3oTK4+Wr/E3BX2PdqFVaIWbXOZ6nRhaX7RW1g5INzlFc7mnS0VjkRL5GlHC22sTG5S0Fjxt9UaKGA02WQm0SJsaiSERIofHD5wd81Zij1VKFi4TpyZLSz+Ft54VDPPyLlEAblETUbOFPnlFZXym07kZRdl5lXUKFuO6o7x7icnveUdlxxLf5ucfN1fHFb2SFdphZPYSlY4HC3pMziIbUSFs41Q1xNEy9aWwVtfR3rI/TchsVdD8cLkVjtRkFdZl5H+0SfFNSEqiUjm0Diz1C7pQatlPjer/F0Wb+VJKW4O0cglCrfRA527VXIhfx+1b59131PqKb+5YScF+de52pRUisulUlO0wFoC/ugaHYMNO3AY5Eo0qD5PILewI3dk3HWFNfwLRIvv4PPEyb3z6R+P/f5Z+39lmtHX0JUg+B0QD0lw82nzAKLJjOUxsHqG1hmImQw9pBpIACtU/yTAFwiMeUDfI7rHnq2QqN2kEOUAr/gB1DDLU2oa9ZFa2GortbRKO7VjBgWlawUeV9CYYiiPUAF1TKN6zeMAwwED+tD6STFovbp4mbTp0qETQ6YNgzSM1qXfCKUB/QYUorTpMKoXbZhRm2EjumRvxVGmSJlSpfYmTsyHM9RiYdWTIdVfPhwb+4WD+QYMWmz4i6qn6kp6D4eegrZxPNmjMTznurXx2noIo26u04BhLV3OkdsyBo2oU6xYhy7StxvlUcRrQJ/iC+Za/N1YLlSj2P+UAaH6mfv/2BsAAAA=) format('woff2');unicode-range:U+20,U+45,U+4e,U+61,U+65,U+69,U+6c,U+6d,U+6f,U+73,U+74}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 86" width="244" height="86" role="img" aria-labelledby="title">
+<title id="title">Email</title>
+<style>@font-face{font-family:JetBrains Mono;src:url(data:font/woff2;base64,d09GMgABAAAAAAPIABAAAAAAB6AAAANvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVF4ATBEICoNMgwALFAABNgIkAyQEIAWEPgcgDAcbKAbILgrshmOHWwmjTFgJL2KFZtgL3ho8Tzr1/TvZtaUgOA0QFInWuKNT4BVoYgb931r7e2nTWVcxTGbN5sRbJPEoldQoFQLb/W448XHAASYcJtAFKvV/mX/hltIMVfX/3099175YX/zg/3ya4c4oU8tG0bTR2gY0g2iaVfKoBKNsZPU2rSSkLqOjQGSHNBEZXTsRBPADABQKQSM4cCIIYOLhIU2bj9dAYgDYABDApERjOuXx9o0OGugB6dp5ZMcEGwKGdjJ2Aq0ACUgBAwDXMk4UgqAxVE+ZhwOUT/UEaLN6S3+S0RBQ4IYUhQ/UegJwkGbU/Pv/KvRfyUlAlj64ASpN3QYSOBAEFwoIo4EUasYI4UAAow5SiECENBGcaAQlQQAIoAElhswDtRdQcqD0B+QwAArQzjaB0Q0qgIkLhaIZRKR+wERJsPfa2Q4aASI7sBEIgBuAEFAL8AJLgCgQBgAEZUOQQpr7xVlmYIaf5fDHj0RUWrd3Xbw3LKsmXjZ9Vz3mDZi65hrKFDOy+mr3mhsipu8i1ZcssbQp/srC/1hdtSXDqN5nWViO6Y3yXnnjL6qMrVSZ2rve9K3d9zG+/eI9YNXso3rv0NuraPOX0cmv23SGf3ePIY/jCf1w91NefLyisJG/8TPZfMrq4UNF69ujaHhft28n27y+qBW1/84tzM57Srf1O/POxtVdcB4tPOnNYu9w66ENkrrbN3Sm2R2a5ht5jqy8wibV1VnpealZJRXt6l9dViYd88Q+TVrVcmXyU49na34j2Texk6V2Z0diZ2tcJ9ClYQBOXIGtbxigG1DZ2t0XEUCVGStX1pwZEFj3G6n1S4A7l9eYhr998fOvStmqp34MOFEACPxBt+qpULdVgYCCbtWT5wYMNKR3YH2lJuAZAriZj4utOO2jaRRg4UMjhhvYy09GweMuKgI4j5q6FqBBjuHoIEZbwUmWJJGAHxEuw0PNGIgf5j8VhAl0hqkQzcABohDRHrBEPMHBEOugaQcRafYmMA0W0RmLd6RAdu6xdvZEmMauSJ4ihQrBZUc5u8lQU+porakUni9KD8xuwTaudjeG7YoUTE+Crg9gy/hyu452MAmLtrZr5OhAgO2ObBmenoONaFKUL98IIvVMjihRQ2CqWEClsXsDARpSzU4SCKk7xd5GYzY=) format('woff2');unicode-range:U+45,U+61,U+69,U+6c,U+6d}
 
 
 
 
 
 text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
-.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
-.pop{animation-name:pop}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.name{animation-name:pop}.highlight{animation-name:highlight}.sweep{animation-name:sweep;opacity:0}
-@keyframes pop{0%,100%{opacity:0;transform:scale(.68)}7%,91%{opacity:1;transform:scale(1)}}
-@keyframes drop{0%,100%{opacity:0;transform:translateY(-12px)}8%,90%{opacity:1;transform:translateY(0)}}
-@keyframes flip{0%,100%{opacity:0;transform:scaleX(.06)}8%,91%{opacity:1;transform:scaleX(1)}}
-@keyframes draw{0%,100%{opacity:0;transform:scaleY(.02)}19%,91%{opacity:1;transform:scaleY(1)}}
-@keyframes done{0%,100%{opacity:0}8%,90%{opacity:1}}
-@keyframes highlight{0%,100%{opacity:0}5%,91%{opacity:1}}
-@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}22%{opacity:.7}36%,100%{opacity:0;transform:translateX(var(--span))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
-</style>
-<rect x="1" y="1" width="292" height="84" rx="8" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
-<g class="flip" style="--delay:0.11s"><svg x="23" y="24" width="36" height="36" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 8 10-8" fill="none" stroke="#9A0B10" stroke-width="1.7"/></svg><text x="77" y="40" font-size="23" fill="#1E0B0C" font-weight="700">Email</text></g><text x="77" y="63" font-size="15" fill="#7A5E5A" >Not set</text>
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop{animation-name:pop}rect.pop,.name,.highlight{animation-name:cell}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.sweep{animation-name:sweep;opacity:0}.spark{animation-name:spark;opacity:0}.commit-row{animation-name:commit-row}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.55)}5%,78%{opacity:1;transform:scale(1)}}
+@keyframes cell{0%,84%,100%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.18)}9%,78%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-26px)}5%{opacity:1;transform:translateY(2px)}9%,78%{opacity:1;transform:translateY(0)}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:scaleX(.04)}5%,78%{opacity:1;transform:scaleX(1)}}
+@keyframes draw{0%,84%,100%{opacity:0;transform:scaleY(.02)}5%,78%{opacity:1;transform:scaleY(1)}}
+@keyframes commit-row{0%,84%,100%{opacity:0;transform:translateX(-9px)}5%,78%{opacity:1;transform:translateX(0)}}
+@keyframes done{0%,84%,100%{opacity:0}8%,78%{opacity:1}}
+@keyframes spark{0%,23%,100%{opacity:0;transform:scale(.5)}4%,12%{opacity:1;transform:scale(1)}}
+@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}24%{opacity:.9}36%,100%{opacity:0;transform:translateX(var(--span))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.spark{display:none}}
+@property --tone-0{syntax:"&lt;color&gt;";inherits:true;initial-value:#F2F7FC}
+[fill="#F2F7FC"]{fill:var(--tone-0,#F2F7FC)}[stroke="#F2F7FC"]{stroke:var(--tone-0,#F2F7FC)}
+@property --tone-1{syntax:"&lt;color&gt;";inherits:true;initial-value:#CDDDEE}
+[fill="#CDDDEE"]{fill:var(--tone-1,#CDDDEE)}[stroke="#CDDDEE"]{stroke:var(--tone-1,#CDDDEE)}
+@property --tone-2{syntax:"&lt;color&gt;";inherits:true;initial-value:#0C2441}
+[fill="#0C2441"]{fill:var(--tone-2,#0C2441)}[stroke="#0C2441"]{stroke:var(--tone-2,#0C2441)}
+@property --tone-3{syntax:"&lt;color&gt;";inherits:true;initial-value:#4C6682}
+[fill="#4C6682"]{fill:var(--tone-3,#4C6682)}[stroke="#4C6682"]{stroke:var(--tone-3,#4C6682)}
+@property --tone-4{syntax:"&lt;color&gt;";inherits:true;initial-value:#0649AB}
+[fill="#0649AB"]{fill:var(--tone-4,#0649AB)}[stroke="#0649AB"]{stroke:var(--tone-4,#0649AB)}
+@property --tone-5{syntax:"&lt;color&gt;";inherits:true;initial-value:#E2ECF7}
+[fill="#E2ECF7"]{fill:var(--tone-5,#E2ECF7)}[stroke="#E2ECF7"]{stroke:var(--tone-5,#E2ECF7)}
+@property --tone-6{syntax:"&lt;color&gt;";inherits:true;initial-value:#A6CBFA}
+[fill="#A6CBFA"]{fill:var(--tone-6,#A6CBFA)}[stroke="#A6CBFA"]{stroke:var(--tone-6,#A6CBFA)}
+@property --tone-7{syntax:"&lt;color&gt;";inherits:true;initial-value:#5B9DF2}
+[fill="#5B9DF2"]{fill:var(--tone-7,#5B9DF2)}[stroke="#5B9DF2"]{stroke:var(--tone-7,#5B9DF2)}
+@property --tone-8{syntax:"&lt;color&gt;";inherits:true;initial-value:#1264DB}
+[fill="#1264DB"]{fill:var(--tone-8,#1264DB)}[stroke="#1264DB"]{stroke:var(--tone-8,#1264DB)}
+@property --tone-9{syntax:"&lt;color&gt;";inherits:true;initial-value:#073D99}
+[fill="#073D99"]{fill:var(--tone-9,#073D99)}[stroke="#073D99"]{stroke:var(--tone-9,#073D99)}
+@property --tone-10{syntax:"&lt;color&gt;";inherits:true;initial-value:#072D78}
+[fill="#072D78"]{fill:var(--tone-10,#072D78)}[stroke="#072D78"]{stroke:var(--tone-10,#072D78)}
+@property --tone-11{syntax:"&lt;color&gt;";inherits:true;initial-value:#105CCB}
+[fill="#105CCB"]{fill:var(--tone-11,#105CCB)}[stroke="#105CCB"]{stroke:var(--tone-11,#105CCB)}
+@property --tone-12{syntax:"&lt;color&gt;";inherits:true;initial-value:#3488F0}
+[fill="#3488F0"]{fill:var(--tone-12,#3488F0)}[stroke="#3488F0"]{stroke:var(--tone-12,#3488F0)}
+@property --tone-13{syntax:"&lt;color&gt;";inherits:true;initial-value:#327FFD}
+[fill="#327FFD"]{fill:var(--tone-13,#327FFD)}[stroke="#327FFD"]{stroke:var(--tone-13,#327FFD)}
+@property --tone-14{syntax:"&lt;color&gt;";inherits:true;initial-value:#D99A35}
+[fill="#D99A35"]{fill:var(--tone-14,#D99A35)}[stroke="#D99A35"]{stroke:var(--tone-14,#D99A35)}
+@property --tone-15{syntax:"&lt;color&gt;";inherits:true;initial-value:#8669CC}
+[fill="#8669CC"]{fill:var(--tone-15,#8669CC)}[stroke="#8669CC"]{stroke:var(--tone-15,#8669CC)}
+@property --tone-16{syntax:"&lt;color&gt;";inherits:true;initial-value:#279D8A}
+[fill="#279D8A"]{fill:var(--tone-16,#279D8A)}[stroke="#279D8A"]{stroke:var(--tone-16,#279D8A)}
+@property --tone-17{syntax:"&lt;color&gt;";inherits:true;initial-value:#83AE43}
+[fill="#83AE43"]{fill:var(--tone-17,#83AE43)}[stroke="#83AE43"]{stroke:var(--tone-17,#83AE43)}
+@property --tone-18{syntax:"&lt;color&gt;";inherits:true;initial-value:#8194A8}
+[fill="#8194A8"]{fill:var(--tone-18,#8194A8)}[stroke="#8194A8"]{stroke:var(--tone-18,#8194A8)}
+:root{animation:color-cycle 38.4s steps(1,end) infinite}
+@keyframes color-cycle{0%,100%{--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}33.333333%{--tone-0:#FBF3EC;--tone-1:#EAD3CC;--tone-2:#1E0B0C;--tone-3:#7A5E5A;--tone-4:#9A0B10;--tone-5:#F1E2DD;--tone-6:#F7C6BF;--tone-7:#F08A80;--tone-8:#E1141A;--tone-9:#9A0B10;--tone-10:#67090D;--tone-11:#BB1217;--tone-12:#EB544C;--tone-13:#E1141A;--tone-14:#C47DDE;--tone-15:#D39C42;--tone-16:#5166BA;--tone-17:#0D927C;--tone-18:#9E7A86}66.666667%{--tone-0:#F1F8F3;--tone-1:#CBE5D2;--tone-2:#103721;--tone-3:#466757;--tone-4:#0B763D;--tone-5:#E2F1E6;--tone-6:#A9DFB7;--tone-7:#59BD7D;--tone-8:#14904E;--tone-9:#075D2E;--tone-10:#064921;--tone-11:#108744;--tone-12:#35A960;--tone-13:#14904E;--tone-14:#C56F4C;--tone-15:#2C83D5;--tone-16:#9F5FD2;--tone-17:#DFB83E;--tone-18:#70898B}}
+@media(prefers-reduced-motion:reduce){:root{animation:none!important;--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}}</style>
+<rect x="1" y="1" width="242" height="84" rx="8" fill="#F2F7FC" stroke="#CDDDEE" stroke-width="2"/>
+<g class="flip" style="--delay:0.11s"><svg x="23" y="24" width="36" height="36" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 8 10-8" fill="none" stroke="#0649AB" stroke-width="1.7"/></svg><text x="77" y="52" font-size="23" fill="#0C2441" font-weight="700">Email</text></g><rect x="218" y="38" width="9" height="9" rx="2" fill="#1264DB" class="pop" style="--delay:0.48s"/>
 </svg>

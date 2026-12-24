@@ -1,6 +1,6 @@
 {
   "username": "duc29122005-art",
-  "name": "ĐỨC",
+  "name": "MINH DUCKY",
   "role": "Developer building web experiences and computer vision projects",
   "location": "[City, Country]",
   "photo": {
@@ -25,29 +25,30 @@
     {
       "name": "reconstruction_v2_clean",
       "link": "https://github.com/duc29122005-art/reconstruction_v2_clean",
-      "description": "A Python project for reconstruction experiments.",
+      "description": "A Python pipeline for reconstructing 3D faces from video.",
       "language": "Python",
-      "tags": ["Reconstruction", "Computer vision"]
+      "tags": ["3D reconstruction", "Computer vision"]
     },
     {
       "name": "bien_so_xe",
       "link": "https://github.com/duc29122005-art/bien_so_xe",
-      "description": "A Python project focused on vehicle license plates.",
+      "description": "Recognizes vehicle license plates across multiple RTSP streams.",
       "language": "Python",
-      "tags": ["License plates", "Computer vision"]
+      "tags": ["License plates", "RTSP"]
     },
     {
       "name": "TensorTonic-Solutions",
       "link": "https://github.com/duc29122005-art/TensorTonic-Solutions",
-      "description": "A collection of solutions to TensorTonic problems.",
+      "description": "Python solutions to TensorTonic’s machine learning problems.",
       "language": "Python",
-      "tags": ["TensorTonic", "Practice"]
+      "tags": ["TensorTonic", "Machine learning"]
     }
   ],
   "links": {
-    "Instagram": "",
+    "Instagram": "https://www.instagram.com/minh_ducky25/",
     "GitHub": "https://github.com/duc29122005-art",
-    "LinkedIn": "",
-    "Email": ""
+    "LinkedIn": "https://www.linkedin.com/in/trinh-minh-duc-ai/",
+    "Facebook": "https://www.facebook.com/trinh.minh.uc.578614",
+    "Email": "mailto:duc29122005@gmail.com"
   }
 }
