@@ -1,0 +1,53 @@
+{
+  "username": "duc29122005-art",
+  "name": "ĐỨC",
+  "role": "Developer building web experiences and computer vision projects",
+  "location": "[City, Country]",
+  "photo": {
+    "source": "https://avatars.githubusercontent.com/u/245015465?v=4",
+    "crop": null
+  },
+  "about": [
+    { "message": "build: assemble an animated GitHub profile", "date": "2026-12-24" },
+    { "message": "learn: [what you’re learning this week]", "date": "" },
+    { "message": "ship: [what you shipped last month]", "date": "" },
+    { "message": "start: [what you started in 2024]", "date": "" }
+  ],
+  "stack": ["JavaScript", "Python", "Node.js", "React", "Three.js", "WebGL", "Git", "GitHub"],
+  "projects": [
+    {
+      "name": "christmas_phong_cong_nghe",
+      "link": "https://github.com/duc29122005-art/christmas_phong_cong_nghe",
+      "description": "An interactive Christmas scene built with Three.js.",
+      "language": "JavaScript",
+      "tags": ["Three.js", "3D web"]
+    },
+    {
+      "name": "reconstruction_v2_clean",
+      "link": "https://github.com/duc29122005-art/reconstruction_v2_clean",
+      "description": "A Python project for reconstruction experiments.",
+      "language": "Python",
+      "tags": ["Reconstruction", "Computer vision"]
+    },
+    {
+      "name": "bien_so_xe",
+      "link": "https://github.com/duc29122005-art/bien_so_xe",
+      "description": "A Python project focused on vehicle license plates.",
+      "language": "Python",
+      "tags": ["License plates", "Computer vision"]
+    },
+    {
+      "name": "TensorTonic-Solutions",
+      "link": "https://github.com/duc29122005-art/TensorTonic-Solutions",
+      "description": "A collection of solutions to TensorTonic problems.",
+      "language": "Python",
+      "tags": ["TensorTonic", "Practice"]
+    }
+  ],
+  "links": {
+    "Instagram": "",
+    "GitHub": "https://github.com/duc29122005-art",
+    "LinkedIn": "",
+    "Email": ""
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 86" width="294" height="86" role="img" aria-labelledby="title">
+<title id="title">Email (not set)</title>
+<style>@font-face{font-family:JetBrains Mono;src:url(data:font/woff2;base64,d09GMgABAAAAAAUAABAAAAAACbwAAASlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVF4AdBEICocUhXELIAABNgIkAzwEIAWEPgcgDAcb3wfILgbs1uIjJpMmMVkaZr2bvcrT7Wk8FHOfbzf5lOTuCsyqCtghWJJk810BhaoxCOM7vtUkJNAPefovTadkRttBTCqnYtoR2ZeOEs7geew+xNu2D0/e/lHFKsRoOjuEZLC7L/7+B2iHnf+FZcffr/SPrS8tVtoCLS15FL0NquzLAjqC425qjwRsPjux01tqF+CdUP72qgQaQCqEjtDTFyqNEKjMkgzZIVLoIVAJ/wWByiYklmR/ziWa6YdQxCFKzgHsbxlqsXdcGvD2QiACoZyhT+xKwdxR5jFkM6+86c0A9q8fZ6AsWgCSgUYwbLpvG4B3MA9TzM5PUfx5SAEHkIf/DMglrMcwj58Q+hKToFiEda2jk0GA85fpXiRMWCKWv0LIGAeAQIGMMu4jX0Hi/eIMQHwAx1AcrIsZz3buN8OhSvMIqdDadOkzgPkvHvRiI0s6cd1Rh+xvhdtndwEW/f5rDEaY871RYipAnAEwDZikWSPlfxYaTOVjjtRMSMETMWxsWWRoYVQw3hnRiLBEcNv16b0+H4LWZXVmz/Q05OG1PmT1w/EYXmytJmMzD19nkFVUU1dNGdfNIEh1c0N76LU+H4IMReXToNFa0bnS8Cm1Ias/s3IwUkddRNmRrI1oqiBbtg3Hz8yqp62e3Ne/oc5ZZGZVDDO2No10gr3VyzVHoxqMYSIV3zPx+oWs7lVG383LbxkX21uxvEygLZUGuwi0ihWqwFJHcrOqbAPu4s0byOqBr2vQSuvj45T8dY42B5VTYP206PlgPFvC0mTsNQHh2WAc+gQy98LvgclrVii9JsPZ6vIHNaVEDmkNFI3oTK4+Wr/E3BX2PdqFVaIWbXOZ6nRhaX7RW1g5INzlFc7mnS0VjkRL5GlHC22sTG5S0Fjxt9UaKGA02WQm0SJsaiSERIofHD5wd81Zij1VKFi4TpyZLSz+Ft54VDPPyLlEAblETUbOFPnlFZXym07kZRdl5lXUKFuO6o7x7icnveUdlxxLf5ucfN1fHFb2SFdphZPYSlY4HC3pMziIbUSFs41Q1xNEy9aWwVtfR3rI/TchsVdD8cLkVjtRkFdZl5H+0SfFNSEqiUjm0Diz1C7pQatlPjer/F0Wb+VJKW4O0cglCrfRA527VXIhfx+1b59131PqKb+5YScF+de52pRUisulUlO0wFoC/ugaHYMNO3AY5Eo0qD5PILewI3dk3HWFNfwLRIvv4PPEyb3z6R+P/f5Z+39lmtHX0JUg+B0QD0lw82nzAKLJjOUxsHqG1hmImQw9pBpIACtU/yTAFwiMeUDfI7rHnq2QqN2kEOUAr/gB1DDLU2oa9ZFa2GortbRKO7VjBgWlawUeV9CYYiiPUAF1TKN6zeMAwwED+tD6STFovbp4mbTp0qETQ6YNgzSM1qXfCKUB/QYUorTpMKoXbZhRm2EjumRvxVGmSJlSpfYmTsyHM9RiYdWTIdVfPhwb+4WD+QYMWmz4i6qn6kp6D4eegrZxPNmjMTznurXx2noIo26u04BhLV3OkdsyBo2oU6xYhy7StxvlUcRrQJ/iC+Za/N1YLlSj2P+UAaH6mfv/2BsAAAA=) format('woff2');unicode-range:U+20,U+45,U+4e,U+61,U+65,U+69,U+6c,U+6d,U+6f,U+73,U+74}
+
+
+
+
+
+text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop{animation-name:pop}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.name{animation-name:pop}.highlight{animation-name:highlight}.sweep{animation-name:sweep;opacity:0}
+@keyframes pop{0%,100%{opacity:0;transform:scale(.68)}7%,91%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%,100%{opacity:0;transform:translateY(-12px)}8%,90%{opacity:1;transform:translateY(0)}}
+@keyframes flip{0%,100%{opacity:0;transform:scaleX(.06)}8%,91%{opacity:1;transform:scaleX(1)}}
+@keyframes draw{0%,100%{opacity:0;transform:scaleY(.02)}19%,91%{opacity:1;transform:scaleY(1)}}
+@keyframes done{0%,100%{opacity:0}8%,90%{opacity:1}}
+@keyframes highlight{0%,100%{opacity:0}5%,91%{opacity:1}}
+@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}22%{opacity:.7}36%,100%{opacity:0;transform:translateX(var(--span))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
+</style>
+<rect x="1" y="1" width="292" height="84" rx="8" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+<g class="flip" style="--delay:0.11s"><svg x="23" y="24" width="36" height="36" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 8 10-8" fill="none" stroke="#FF5A5E" stroke-width="1.7"/></svg><text x="77" y="40" font-size="23" fill="#FBF3EC" font-weight="700">Email</text></g><text x="77" y="63" font-size="15" fill="#A98F8B" >Not set</text>
+</svg>
