@@ -2,16 +2,22 @@
   "username": "duc29122005-art",
   "name": "MINH DUCKY",
   "role": "Developer building web experiences and computer vision projects",
-  "location": "[City, Country]",
-  "photo": {
-    "source": "https://avatars.githubusercontent.com/u/245015465?v=4",
-    "crop": null
+  "location": "Ha Noi, Viet Nam",
+  "music": {
+    "title": "Aura Farming (Slowed)",
+    "artist": "Mustafa Saboori",
+    "file": "Mustafa Saboori - Aura Farming (Slowed) (Lyrics).mp3"
   },
-  "about": [
-    { "message": "build: assemble an animated GitHub profile", "date": "2026-12-24" },
-    { "message": "learn: [what you’re learning this week]", "date": "" },
-    { "message": "ship: [what you shipped last month]", "date": "" },
-    { "message": "start: [what you started in 2024]", "date": "" }
+  "photo": {
+    "source": "../5160c5f9-e587-443c-b5f7-7f24f71875ef.png",
+    "crop": { "x": 0.58, "y": 0.14, "size": 0.9 }
+  },
+  "awards": [
+    { "award": "7th Place Internationally", "message": "NAPROCK International Programming Contest, HaUI.No_Solution_AI", "date": "2026" },
+    { "award": "First Prize", "message": "ICPC University Round, Hanoi University of Industry", "date": "2026" },
+    { "award": "National Second Prize", "message": "Vietnam Student Olympiad in Informatics, Individual (IT Majors)", "date": "2025" },
+    { "award": "National Second Prize", "message": "Procon Vietnam, HaUI.No_Solution_AI", "date": "2025" },
+    { "award": "Second Prize", "message": "ICPC University Round, Hanoi University of Industry", "date": "2024" }
   ],
   "stack": ["JavaScript", "Python", "Node.js", "React", "Three.js", "WebGL", "Git", "GitHub"],
   "projects": [

@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import * as icons from 'simple-icons';
 import subsetFont from 'subset-font';
@@ -7,11 +6,15 @@ import { pixelName } from './pixels.mjs';
 
 const here = new URL('.', import.meta.url);
 const config = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
+const music = config.music;
+if (typeof music.file !== 'string' || !/^[^/\\]+\.mp3$/i.test(music.file)) throw new Error('Set a local MP3 filename in profile/config.json.');
+const musicLink = `./${encodeURIComponent(music.file)}`;
+await readFile(new URL(`../${musicLink}`, here));
 const name = config.name.normalize('NFC');
 if (!name.trim() || [...name.replaceAll(' ', '')].length > 9) throw new Error('Set a header name of 1–9 letters.');
 if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(config.username)) throw new Error('Set a valid GitHub username.');
-if (!Array.isArray(config.stack) || config.stack.length > 16 || config.projects.length !== 4 || config.about.length !== 4) {
-  throw new Error('Configure up to 16 tools, four projects and four about entries.');
+if (!Array.isArray(config.stack) || config.stack.length > 16 || config.projects.length !== 4) {
+  throw new Error('Configure up to 16 tools and four projects.');
 }
 const data = await readFile(new URL('data/github.json', here), 'utf8').then(JSON.parse).catch(error => {
   if (error.code === 'ENOENT') return null;
@@ -19,7 +22,9 @@ const data = await readFile(new URL('data/github.json', here), 'utf8').then(JSON
 });
 const real = data?.username?.toLowerCase() === config.username.toLowerCase();
 const github = real ? data : sample;
-const photo = await portrait(config.photo);
+const pitch = Math.min(17, Math.floor(790 / ([...name].length * 6 + 2)));
+const faceSize = Math.round(336 / pitch);
+const photo = await portrait(config.photo, faceSize);
 const letters = pixelName(name);
 const palette = {
   light: { card: '#F2F7FC', border: '#CDDDEE', text: '#0C2441', muted: '#4C6682', ink: '#0649AB', square: ['#E2ECF7', '#A6CBFA', '#5B9DF2', '#1264DB', '#073D99'], photo: ['#072D78', '#0649AB', '#105CCB', '#1264DB', '#3488F0', '#5B9DF2', '#A6CBFA'] },
@@ -34,6 +39,7 @@ const greenPalette = {
   dark: { card: '#0B2015', border: '#1E3B2A', text: '#F0FFF3', muted: '#98BAA4', ink: '#73E29B', square: ['#142F1F', '#145230', '#1F8347', '#25B362', '#73E29B'], photo: ['#12462B', '#186438', '#1F8347', '#219957', '#40CB78', '#73E29B', '#B0F7C9'] }
 };
 
+const cycleDuration = 12800;
 function colorCycle(theme) {
   const colors = new Map();
   for (const key of Object.keys(redPalette[theme])) {
@@ -49,7 +55,15 @@ function colorCycle(theme) {
   const declarations = entries.map(({ blue, variable }) => `@property ${variable}{syntax:"&lt;color&gt;";inherits:true;initial-value:${blue}}
 [fill="${blue}"]{fill:var(${variable},${blue})}[stroke="${blue}"]{stroke:var(${variable},${blue})}`).join('\n');
   const frame = color => entries.map(entry => `${entry.variable}:${entry[color]}`).join(';');
-  return `${declarations}\n:root{animation:color-cycle 38.4s steps(1,end) infinite}\n@keyframes color-cycle{0%,100%{${frame('blue')}}33.333333%{${frame('red')}}66.666667%{${frame('green')}}}\n@media(prefers-reduced-motion:reduce){:root{animation:none!important;${frame('blue')}}}`;
+  // Hold each color until the letters start fading at 78% of their cycle.
+  const tones = ['blue', 'red', 'green'];
+  const frames = tones.map((tone, i) =>
+    `${100 * i / tones.length}%,${(100 * i + 78) / tones.length}%{${frame(tone)}}`
+  ).join('');
+  return `${declarations}
+:root{animation:color-cycle ${cycleDuration * tones.length}ms ease-in-out infinite}
+@keyframes color-cycle{${frames}100%{${frame('blue')}}}
+@media(prefers-reduced-motion:reduce){:root{animation:none!important;${frame('blue')}}}`;
 }
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const format = new Intl.NumberFormat('en-US').format;
@@ -118,7 +132,7 @@ function icon(label, x, y, size, color) {
 
 const styles = `
 text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
-.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:12.8s;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:${cycleDuration}ms;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
 .pop{animation-name:pop}rect.pop,.name,.highlight{animation-name:cell}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.sweep{animation-name:sweep;opacity:0}.spark{animation-name:spark;opacity:0}.commit-row{animation-name:commit-row}
 @keyframes pop{0%,84%,100%{opacity:0;transform:scale(.55)}5%,78%{opacity:1;transform:scale(1)}}
 @keyframes cell{0%,84%,100%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.18)}9%,78%{opacity:1;transform:scale(1)}}
@@ -141,12 +155,12 @@ function section({ t, p }, title, detail, width = 1280) {
     + (detail ? t(width - 36, 48, detail, 17, p.muted, 'text-anchor="end"') : '');
 }
 
-card('header', 1280, 420, `${name} (@${config.username}) — ${config.role} · ${config.location}`, ({ t, p, theme }) => {
-  const px = 48, py = 49, gx = 427, gy = 90;
-  const pitch = Math.min(17, Math.floor(790 / ([...name].length * 6 + 2)));
+card('header', 1280, 420, `${name} (@${config.username}) — ${config.role} · ${config.location} · Open ${music.title} by ${music.artist} (MP3)`, ({ t, p }) => {
+  const gx = 427, gy = 90;
   const columns = Math.floor(790 / pitch);
   const lit = letters.map(([x, y]) => square(gx + (x + 1) * pitch, gy + y * pitch, pitch - 3, p.square[4]));
-  const nameCells = lit.map((cell, index) => animate(cell, 0.24 + letters[index][0] * 0.026, 'name')).join('');
+  const reveal = (cell, column) => animate(cell, 0.24 + column * 0.026, 'name');
+  const nameCells = lit.map((cell, index) => reveal(cell, letters[index][0])).join('');
   const field = Array.from({ length: columns * 11 }, (_, index) => {
     const shade = random(index + 713);
     const x = gx + index % columns * pitch;
@@ -154,40 +168,61 @@ card('header', 1280, 420, `${name} (@${config.username}) — ${config.role} · $
     return square(x, y, pitch - 3, p.square[shade > 0.86 ? 1 : 0]) + (shade > 0.86
       ? square(x, y, pitch - 3, p.square[shade > 0.97 ? 4 : 2], motion('spark', (index % columns) * 0.012)) : '');
   }).join('');
-  const face = photo.map((shade, index) => {
-    const x = index % 40, y = Math.floor(index / 40);
-    const base = square(px + x * 8, py + y * 8, 7, p.square[0]);
-    const pigment = theme === 'light' ? p.photo[shade] : p.photo[6 - shade];
-    return base + (shade === null ? '' : square(px + x * 8, py + y * 8, 7, pigment, motion('pop', (x + y) * 0.022)));
-  }).join('');
+  const inset = Math.round(24 / pitch);
+  const faceWidth = faceSize - 2 * inset;
+  const lastColumn = Math.max(...letters.map(([x]) => x));
+  const face = [], cells = [];
+  photo.forEach((shade, index) => {
+    const x = index % faceSize - inset, y = Math.floor(index / faceSize);
+    if (x < 0 || x >= faceWidth || shade === null) return;
+    const cell = square(208 + (x - faceWidth / 2) * pitch, 210 + (y - faceSize / 2) * pitch, pitch - 3, p.photo[shade]);
+    cells.push(cell);
+    face.push(reveal(cell, x * lastColumn / (faceWidth - 1)));
+  });
   const role = wrap(config.role, 63);
   if (role.length > 2) role.splice(1, role.length - 1, role.slice(1).join(' '));
   const sweepWidth = ([...name].length * 6 + 1) * pitch;
-  return rect(30, 31, 356, 358, 'none', 5, `stroke="${p.border}"`) + face
+  return `<clipPath id="avatar">${cells.join('')}</clipPath>${face.join('')}
+    <g clip-path="url(#avatar)">${rect(-70, 30, 110, 360, 'url(#shine)', 0, 'class="sweep" style="--span:450px"')}</g>`
     + rect(407, 34, 1, 352, p.border) + square(gx, 52, 10, p.ink)
     + t(gx + 22, 64, `@${config.username}`, 21, p.muted)
+    + `<circle cx="1216" cy="50" r="30" fill="${p.ink}"/><path d="M1208 36v28l23-14z" fill="${p.card}"/>`
     + field + nameCells
     + `<defs><clipPath id="pixel-name">${lit.join('')}</clipPath><linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
     + `<g clip-path="url(#pixel-name)">${rect(gx - 110, gy, 110, 185, 'url(#shine)', 0, `class="sweep" style="--span:${sweepWidth + 110}px"`)}</g>`
     + role.map((line, index) => t(gx, 312 + index * 25, line, fit(line, 20, 785))).join('')
     + square(gx, 358, 8, p.ink) + t(gx + 20, 369, config.location, fit(config.location, 18, 750), p.muted);
-});
+}, musicLink);
 
-const about = [...config.about].sort((a, b) => b.date.localeCompare(a.date));
-const aboutAlt = about.map(({ message, date }) => `${message}${date ? ` (${date})` : ''}`).join('. ');
-card('about', 1280, 310, `About — git log, newest first. ${aboutAlt}`, api => {
+const query = new URLSearchParams({
+  q: `author:${config.username} user:${config.username} is:public`,
+  sort: 'committer-date', order: 'desc', per_page: '4'
+});
+const response = await fetch(`https://api.github.com/search/commits?${query}`, { signal: AbortSignal.timeout(15000) });
+if (!response.ok) throw new Error(`GitHub commit search returned HTTP ${response.status}.`);
+const { items, incomplete_results } = await response.json();
+if (incomplete_results) throw new Error('GitHub commit search returned incomplete results.');
+const localTime = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short'
+});
+const about = items.map(({ sha, repository, commit }) => ({
+  hash: sha.slice(0, 7), repo: repository.name, message: commit.message.split(/\r?\n/)[0],
+  date: localTime.format(new Date(commit.committer.date))
+}));
+const aboutAlt = about.map(({ hash, repo, message, date }) => `${hash} ${repo}: ${message} (${date})`).join('. ');
+const logHeight = 13 + 43 * about.length;
+const rowDelay = Math.min(0.37, 2 / about.length);
+card('about', 1280, 125 + logHeight, `Recent commits — newest first, UTC+7. ${aboutAlt}`, api => {
   const { t, p } = api;
-  return section(api, 'About', 'git log --graph') + rect(38, 90, 1204, 185, p.square[0], 5)
+  return section(api, 'Recent commits', 'git log --graph · UTC+7') + rect(38, 90, 1204, logHeight, p.square[0], 5)
     + about.slice(1).map((_, index) => rect(61, 116 + index * 43, 2, 43, p.square[2], 0,
-      motion('draw', (index + 1) * 0.37))).join('')
-    + about.map(({ message, date }, index) => {
+      motion('draw', (index + 1) * rowDelay))).join('')
+    + about.map(({ hash, repo, message, date }, index) => {
       const y = 120 + index * 43;
-      const hash = createHash('sha256').update(message).digest('hex').slice(0, 7);
-      const max = index === 0 ? 675 : 891;
       return animate(square(56, y - 10, 12, p.ink) + t(86, y, hash, 19, p.ink)
-        + (index === 0 ? t(187, y, '(HEAD -> main)', 19, p.ink) : '')
-        + t(index === 0 ? 365 : 187, y, message, fit(message, 19, max), p.ink)
-        + t(1217, y, date || '—', 18, p.muted, 'text-anchor="end"'), index * 0.37, 'commit-row');
+        + t(187, y, trim(repo, 28), 18, p.ink)
+        + t(518, y, trim(message, 42), 19, p.text)
+        + t(1217, y, date, 18, p.muted, 'text-anchor="end"'), index * rowDelay, 'commit-row');
     }).join('');
 });
 
@@ -319,6 +354,21 @@ for (const label of linkNames) {
   }, link);
 }
 
+const awards = config.awards;
+const awardsAlt = awards.map(({ award, message, date }) => `${award} • ${message} (${date})`).join('. ');
+card('awards', 1280, 138 + 43 * awards.length, `Awards — ${awardsAlt}`, api => {
+  const { t, p } = api;
+  return section(api, 'AWARDS', '') + rect(36, 65, 1208, 2, p.border)
+    + awards.map(({ award, message, date }, index) => {
+      const y = 120 + index * 43;
+      const prefix = `${award} • `;
+      const size = fit(prefix + message, 20, 1120);
+      return animate(t(36, y, prefix, size, p.ink, 'font-weight="700"')
+        + t(36 + prefix.length * size * 0.6, y, message, size)
+        + t(1244, y, date, 19, p.muted, 'text-anchor="end"'), index * Math.min(0.37, 2 / awards.length), 'commit-row');
+    }).join('');
+});
+
 card('footer', 1280, 153, 'git push origin main — Everything up-to-date', ({ t, p }) => {
   return t(38, 53, '$ git push origin main', 23, p.text, 'font-weight="700"') + Array.from({ length: 40 }, (_, index) => {
     const x = 39 + index * 20;
@@ -327,6 +377,7 @@ card('footer', 1280, 153, 'git push origin main — Everything up-to-date', ({ t
 });
 
 function safeLink(link) {
+  if (link === musicLink) return escape(link);
   const url = new URL(link);
   if (!['https:', 'mailto:'].includes(url.protocol) || /[\u0000-\u0020<>]/.test(link)) throw new Error(`Invalid link in profile/config.json: ${link}`);
   return escape(link);
@@ -353,7 +404,7 @@ ${body}
 })));
 
 const full = [100];
-const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full], [7, 49, 49], [9, 49, 49], [11, 19, 19, 19, 19, 19], [16, ...full]];
+const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full], [7, 49, 49], [9, 49, 49], [11, 19, 19, 19, 19, 19], [16, ...full], [17, ...full]];
 const readme = rows.map(([index, ...widths]) => `<p align="center">\n${widths.map((width, offset) => {
   const spec = cards[index + offset];
   const path = `profile/cards/${spec.id}`;

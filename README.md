@@ -1,9 +1,9 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="MINH DUCKY (@duc29122005-art) — Developer building web experiences and computer vision projects · [City, Country]" width="100%"></picture>
+<a href="./Mustafa%20Saboori%20-%20Aura%20Farming%20(Slowed)%20(Lyrics).mp3"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="MINH DUCKY (@duc29122005-art) — Developer building web experiences and computer vision projects · Ha Noi, Viet Nam · Open Aura Farming (Slowed) by Mustafa Saboori (MP3)" width="100%"></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="About — git log, newest first. build: assemble an animated GitHub profile (2026-12-24). learn: [what you’re learning this week]. ship: [what you shipped last month]. start: [what you started in 2024]" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent commits — newest first, UTC+7. d053560 duc29122005-art: first commit (2026-12-24 17:59). 0c0e7e7 duc29122005-art: Build animated GitHub profile cards (2026-12-24 14:54). 4eb00b3 christmas_phong_cong_nghe: Update project (2026-12-24 09:49). 0368244 christmas_phong_cong_nghe: Update project (2026-12-24 09:46)" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -39,6 +39,10 @@
 <a href="https://www.linkedin.com/in/trinh-minh-duc-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" alt="LinkedIn" width="19%"></picture></a>
 <a href="https://www.facebook.com/trinh.minh.uc.578614"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-facebook-dark.svg"><img src="profile/cards/link-facebook-light.svg" alt="Facebook" width="19%"></picture></a>
 <a href="mailto:duc29122005@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" alt="Email" width="19%"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/awards-dark.svg"><img src="profile/cards/awards-light.svg" alt="Awards — 7th Place Internationally • NAPROCK International Programming Contest, HaUI.No_Solution_AI (2026). First Prize • ICPC University Round, Hanoi University of Industry (2026). National Second Prize • Vietnam Student Olympiad in Informatics, Individual (IT Majors) (2025). National Second Prize • Procon Vietnam, HaUI.No_Solution_AI (2025). Second Prize • ICPC University Round, Hanoi University of Industry (2024)" width="100%"></picture>
 </p>
 
 <p align="center">

@@ -53,8 +53,8 @@ export function languageShares(languages) {
   return shares;
 }
 
-export async function portrait(photo) {
-  if (!photo?.source) return new Array(1600).fill(null);
+export async function portrait(photo, size = 40) {
+  if (!photo?.source) return new Array(size * size).fill(null);
   const limit = 16 * 1024 * 1024;
   let source;
   if (/^https:\/\//i.test(photo.source)) {
@@ -83,24 +83,11 @@ export async function portrait(photo) {
     const side = Math.max(1, Math.round(size * Math.min(width, height)));
     image.extract({ left: Math.round(x * (width - side)), top: Math.round(y * (height - side)), width: side, height: side });
   }
-  const raw = await image.resize(40, 40, { fit: 'cover' }).raw().toBuffer();
-  const pixels = Array.from({ length: 1600 }, (_, index) => [...raw.subarray(index * 4, index * 4 + 4)]);
-  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  const corners = [0, 39, 1560, 1599];
-  const background = corners.map(index => pixels[index]).find(color => corners.filter(index => distance(color, pixels[index]) < 30).length >= 3);
-  const empty = new Set();
-  // ponytail: remove edge-connected flat backgrounds. Supply a transparent photo for complex backgrounds.
-  if (background) {
-    const edge = Array.from({ length: 1600 }, (_, index) => index).filter(index => index < 40 || index >= 1560 || [0, 39].includes(index % 40));
-    while (edge.length) {
-      const index = edge.pop();
-      if (empty.has(index) || distance(background, pixels[index]) > 40) continue;
-      empty.add(index);
-      if (index % 40 > 0) edge.push(index - 1);
-      if (index % 40 < 39) edge.push(index + 1);
-      if (index >= 40) edge.push(index - 40);
-      if (index < 1560) edge.push(index + 40);
-    }
-  }
-  return pixels.map(([r, g, b, a], index) => empty.has(index) || a < 90 ? null : Math.min(6, Math.floor((r * 0.2126 + g * 0.7152 + b * 0.0722) * 7 / 256)));
+  const raw = await image.resize(size, size, { fit: 'cover' }).sharpen({ sigma: 1 }).raw().toBuffer();
+  return Array.from({ length: size * size }, (_, index) => {
+    const [r, g, b, alpha] = raw.subarray(index * 4, index * 4 + 4);
+    if (alpha < 90) return null;
+    const brightness = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
+    return Math.round(6 * brightness ** 0.75);
+  });
 }
