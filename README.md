@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 88 total. Current streak: 2 days (2026-12-24 – 2026-12-25). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 88 total. Current streak: 0 days (—). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
 </p>
 
 <p align="center">
