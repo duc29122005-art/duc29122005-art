@@ -22,32 +22,32 @@
   "stack": ["JavaScript", "Python", "Node.js", "React", "Three.js", "WebGL", "Git", "GitHub"],
   "projects": [
     {
-      "name": "christmas_phong_cong_nghe",
-      "link": "https://github.com/duc29122005-art/christmas_phong_cong_nghe",
-      "description": "An interactive Christmas scene built with Three.js.",
-      "language": "JavaScript",
-      "tags": ["Three.js", "3D web"]
+      "name": "procon-2025",
+      "link": "https://github.com/duc29122005-art/procon-2025",
+      "description": "Rotates tiles on grids up to 24×24 to bring matching numbers side by side.",
+      "language": "C++",
+      "tags": ["Puzzle solver", "Optimization"]
     },
     {
       "name": "reconstruction_v2_clean",
       "link": "https://github.com/duc29122005-art/reconstruction_v2_clean",
-      "description": "A Python pipeline for reconstructing 3D faces from video.",
+      "description": "Tracks faces in video and reconstructs a 3D model for each person using DECA and FLAME.",
       "language": "Python",
-      "tags": ["3D reconstruction", "Computer vision"]
+      "tags": ["Computer vision", "3D reconstruction"]
     },
     {
-      "name": "bien_so_xe",
-      "link": "https://github.com/duc29122005-art/bien_so_xe",
-      "description": "Recognizes vehicle license plates across multiple RTSP streams.",
+      "name": "do_an_diabect2",
+      "link": "https://github.com/duc29122005-art/do_an_diabect2",
+      "description": "Compares diabetes risk estimates from XGBoost and Tabular ResNet in a web app.",
       "language": "Python",
-      "tags": ["License plates", "RTSP"]
+      "tags": ["Machine learning", "FastAPI"]
     },
     {
-      "name": "TensorTonic-Solutions",
-      "link": "https://github.com/duc29122005-art/TensorTonic-Solutions",
-      "description": "Python solutions to TensorTonic’s machine learning problems.",
+      "name": "dich_vu_cong",
+      "link": "https://github.com/duc29122005-art/dich_vu_cong",
+      "description": "Analyzes Vietnamese public service feedback in a dashboard demo using synthetic data.",
       "language": "Python",
-      "tags": ["TensorTonic", "Machine learning"]
+      "tags": ["Vietnamese NLP", "Streamlit"]
     }
   ],
   "links": {

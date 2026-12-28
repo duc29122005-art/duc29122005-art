@@ -24,13 +24,13 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/duc29122005-art/christmas_phong_cong_nghe"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="christmas_phong_cong_nghe — An interactive Christmas scene built with Three.js. JavaScript. Three.js, 3D web" width="49%"></picture></a>
-<a href="https://github.com/duc29122005-art/reconstruction_v2_clean"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="reconstruction_v2_clean — A Python pipeline for reconstructing 3D faces from video. Python. 3D reconstruction, Computer vision" width="49%"></picture></a>
+<a href="https://github.com/duc29122005-art/procon-2025"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="procon-2025 — Rotates tiles on grids up to 24×24 to bring matching numbers side by side. C++. Puzzle solver, Optimization" width="49%"></picture></a>
+<a href="https://github.com/duc29122005-art/reconstruction_v2_clean"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="reconstruction_v2_clean — Tracks faces in video and reconstructs a 3D model for each person using DECA and FLAME. Python. Computer vision, 3D reconstruction" width="49%"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/duc29122005-art/bien_so_xe"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="bien_so_xe — Recognizes vehicle license plates across multiple RTSP streams. Python. License plates, RTSP" width="49%"></picture></a>
-<a href="https://github.com/duc29122005-art/TensorTonic-Solutions"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" alt="TensorTonic-Solutions — Python solutions to TensorTonic’s machine learning problems. Python. TensorTonic, Machine learning" width="49%"></picture></a>
+<a href="https://github.com/duc29122005-art/do_an_diabect2"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="do_an_diabect2 — Compares diabetes risk estimates from XGBoost and Tabular ResNet in a web app. Python. Machine learning, FastAPI" width="49%"></picture></a>
+<a href="https://github.com/duc29122005-art/dich_vu_cong"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" alt="dich_vu_cong — Analyzes Vietnamese public service feedback in a dashboard demo using synthetic data. Python. Vietnamese NLP, Streamlit" width="49%"></picture></a>
 </p>
 
 <p align="center">
