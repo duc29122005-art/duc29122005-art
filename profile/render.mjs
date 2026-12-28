@@ -323,10 +323,11 @@ card('streak', 1280, 322, `Contribution streak. ${format(github.totalContributio
 });
 
 card('projects', 1280, 82, 'Selected projects', api => animate(section(api, 'Selected projects', ''), 0.12));
-for (const [index, project] of config.projects.entries()) {
+for (const project of config.projects) {
   const { name: repo, description, language, link, tags } = project;
+  if (!/^[\w.-]+$/.test(repo)) throw new Error(`Invalid repository name: ${repo}`);
   if (tags.length < 2 || tags.length > 3) throw new Error(`Set two or three tags for ${repo}.`);
-  card(`project-${index + 1}`, 630, 240, `${repo} — ${description} ${language}. ${tags.join(', ')}`, api => {
+  card(`project-${repo}`, 630, 240, `${repo} — ${description} ${language}. ${tags.join(', ')}`, api => {
     const { t, p } = api;
     const rows = wrap(description, 47);
     let tagX = 36;

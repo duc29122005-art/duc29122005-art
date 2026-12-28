@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const readme = await readFile(new URL('README.md', root), 'utf8');
 const { music } = JSON.parse(await readFile(new URL('profile/config.json', root), 'utf8'));
 const musicPath = encodeURIComponent(music.file);
-const paths = new Set([...readme.matchAll(/(?:src|srcset)="(profile\/cards\/[a-z0-9-]+\.svg)"/g)].map(match => match[1]));
+const paths = new Set([...readme.matchAll(/(?:src|srcset)="(profile\/cards\/[\w.-]+\.svg)"/g)].map(match => match[1]));
 
 if (process.argv.includes('--check')) {
   const { default: sharp } = await import('sharp');
@@ -31,6 +31,8 @@ if (process.argv.includes('--check')) {
   });
   for (const path of paths) {
     const svg = await readFile(new URL(path, root), 'utf8');
+    const project = path.match(/\/project-(.+)-(dark|light)\.svg$/);
+    if (project) assert.ok(svg.includes(`<title id="title">${project[1]} —`), path);
     if (path.includes('/about-')) {
       const dates = [...svg.matchAll(/>(\d{4}-\d\d-\d\d \d\d:\d\d)<\/text>/g)].map(match => match[1]);
       assert.equal(dates.length, 4, path);
@@ -47,7 +49,7 @@ if (process.argv.includes('--check')) {
     assert.ok(fonts.length > 0 && fonts.every(match => Buffer.from(match[1], 'base64').subarray(0, 4).toString() === 'wOF2'), path);
     const image = sharp(Buffer.from(svg));
     const { format, width } = await image.metadata();
-    const expectedWidth = /\/link-/.test(path) ? 244 : /\/(stats|languages|project-\d)-/.test(path) ? 630 : 1280;
+    const expectedWidth = /\/link-/.test(path) ? 244 : /\/(stats|languages|project)-/.test(path) ? 630 : 1280;
     assert.equal(format, 'svg', path);
     assert.equal(width, expectedWidth, path);
     await image.resize(160).png().toBuffer();
