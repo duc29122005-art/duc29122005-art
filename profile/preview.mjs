@@ -12,15 +12,15 @@ if (process.argv.includes('--check')) {
   const { default: sharp } = await import('sharp');
   const { languageShares, streaks } = await import('./data.mjs');
   const { pixelName } = await import('./pixels.mjs');
-  assert.equal(paths.size, 36);
+  assert.equal(paths.size, 40);
   assert.equal((await readdir(new URL('profile/cards/', root))).filter(name => name.endsWith('.svg')).length, paths.size);
-  assert.equal([...readme.matchAll(/<img [^>]*alt="[^"]+"/g)].length, 18);
+  assert.equal([...readme.matchAll(/<img [^>]*alt="[^"]+"/g)].length, 20);
   const images = [...readme.matchAll(/<img src="profile\/cards\/(.+?)-light.svg"/g)].map(match => match[1]);
   assert.equal(images[1], 'about');
   assert.deepEqual(images.slice(-2), ['awards', 'footer']);
   assert.ok(readme.split('</p>')[0].includes(`href="./${musicPath}"`));
   assert.ok((await readFile(new URL(musicPath, root))).length > 0);
-  assert.equal((readme.match(/width="49%"/g) ?? []).length, 6);
+  assert.equal((readme.match(/width="49%"/g) ?? []).length, 8);
   assert.equal((readme.match(/width="19%"/g) ?? []).length, 5);
   assert.notDeepEqual(pixelName('Minh'), pixelName('MINH'));
   const markedU = new Set(pixelName('ứ').map(pixel => pixel.join(',')));

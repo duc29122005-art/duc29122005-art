@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 240" width="630" height="240" role="img" aria-labelledby="title">
+<title id="title">dich_vu_cong — Analyzes Vietnamese public service feedback in a dashboard demo using synthetic data. Python. Vietnamese NLP, Streamlit</title>
+<style>@font-face{font-family:JetBrains Mono;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+20,U+2e,U+41,U+4c,U+4e,U+50,U+53,U+56,U+5f,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6b,U+6c,U+6d,U+6e,U+6f,U+70,U+72,U+73,U+74,U+75,U+76,U+79,U+7a}
+
+
+
+
+
+text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:12800ms;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop{animation-name:pop}rect.pop,.name,.highlight{animation-name:cell}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.sweep{animation-name:sweep;opacity:0}.spark{animation-name:spark;opacity:0}.commit-row{animation-name:commit-row}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.55)}5%,78%{opacity:1;transform:scale(1)}}
+@keyframes cell{0%,84%,100%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.18)}9%,78%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-26px)}5%{opacity:1;transform:translateY(2px)}9%,78%{opacity:1;transform:translateY(0)}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:scaleX(.04)}5%,78%{opacity:1;transform:scaleX(1)}}
+@keyframes draw{0%,84%,100%{opacity:0;transform:scaleY(.02)}5%,78%{opacity:1;transform:scaleY(1)}}
+@keyframes commit-row{0%,84%,100%{opacity:0;transform:translateX(-9px)}5%,78%{opacity:1;transform:translateX(0)}}
+@keyframes done{0%,84%,100%{opacity:0}8%,78%{opacity:1}}
+@keyframes spark{0%,23%,100%{opacity:0;transform:scale(.5)}4%,12%{opacity:1;transform:scale(1)}}
+@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}24%{opacity:.9}36%,100%{opacity:0;transform:translateX(var(--span))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.spark{display:none}}
+@property --tone-0{syntax:"&lt;color&gt;";inherits:true;initial-value:#F2F7FC}
+[fill="#F2F7FC"]{fill:var(--tone-0,#F2F7FC)}[stroke="#F2F7FC"]{stroke:var(--tone-0,#F2F7FC)}
+@property --tone-1{syntax:"&lt;color&gt;";inherits:true;initial-value:#CDDDEE}
+[fill="#CDDDEE"]{fill:var(--tone-1,#CDDDEE)}[stroke="#CDDDEE"]{stroke:var(--tone-1,#CDDDEE)}
+@property --tone-2{syntax:"&lt;color&gt;";inherits:true;initial-value:#0C2441}
+[fill="#0C2441"]{fill:var(--tone-2,#0C2441)}[stroke="#0C2441"]{stroke:var(--tone-2,#0C2441)}
+@property --tone-3{syntax:"&lt;color&gt;";inherits:true;initial-value:#4C6682}
+[fill="#4C6682"]{fill:var(--tone-3,#4C6682)}[stroke="#4C6682"]{stroke:var(--tone-3,#4C6682)}
+@property --tone-4{syntax:"&lt;color&gt;";inherits:true;initial-value:#0649AB}
+[fill="#0649AB"]{fill:var(--tone-4,#0649AB)}[stroke="#0649AB"]{stroke:var(--tone-4,#0649AB)}
+@property --tone-5{syntax:"&lt;color&gt;";inherits:true;initial-value:#E2ECF7}
+[fill="#E2ECF7"]{fill:var(--tone-5,#E2ECF7)}[stroke="#E2ECF7"]{stroke:var(--tone-5,#E2ECF7)}
+@property --tone-6{syntax:"&lt;color&gt;";inherits:true;initial-value:#A6CBFA}
+[fill="#A6CBFA"]{fill:var(--tone-6,#A6CBFA)}[stroke="#A6CBFA"]{stroke:var(--tone-6,#A6CBFA)}
+@property --tone-7{syntax:"&lt;color&gt;";inherits:true;initial-value:#5B9DF2}
+[fill="#5B9DF2"]{fill:var(--tone-7,#5B9DF2)}[stroke="#5B9DF2"]{stroke:var(--tone-7,#5B9DF2)}
+@property --tone-8{syntax:"&lt;color&gt;";inherits:true;initial-value:#1264DB}
+[fill="#1264DB"]{fill:var(--tone-8,#1264DB)}[stroke="#1264DB"]{stroke:var(--tone-8,#1264DB)}
+@property --tone-9{syntax:"&lt;color&gt;";inherits:true;initial-value:#073D99}
+[fill="#073D99"]{fill:var(--tone-9,#073D99)}[stroke="#073D99"]{stroke:var(--tone-9,#073D99)}
+@property --tone-10{syntax:"&lt;color&gt;";inherits:true;initial-value:#072D78}
+[fill="#072D78"]{fill:var(--tone-10,#072D78)}[stroke="#072D78"]{stroke:var(--tone-10,#072D78)}
+@property --tone-11{syntax:"&lt;color&gt;";inherits:true;initial-value:#105CCB}
+[fill="#105CCB"]{fill:var(--tone-11,#105CCB)}[stroke="#105CCB"]{stroke:var(--tone-11,#105CCB)}
+@property --tone-12{syntax:"&lt;color&gt;";inherits:true;initial-value:#3488F0}
+[fill="#3488F0"]{fill:var(--tone-12,#3488F0)}[stroke="#3488F0"]{stroke:var(--tone-12,#3488F0)}
+@property --tone-13{syntax:"&lt;color&gt;";inherits:true;initial-value:#327FFD}
+[fill="#327FFD"]{fill:var(--tone-13,#327FFD)}[stroke="#327FFD"]{stroke:var(--tone-13,#327FFD)}
+@property --tone-14{syntax:"&lt;color&gt;";inherits:true;initial-value:#D99A35}
+[fill="#D99A35"]{fill:var(--tone-14,#D99A35)}[stroke="#D99A35"]{stroke:var(--tone-14,#D99A35)}
+@property --tone-15{syntax:"&lt;color&gt;";inherits:true;initial-value:#8669CC}
+[fill="#8669CC"]{fill:var(--tone-15,#8669CC)}[stroke="#8669CC"]{stroke:var(--tone-15,#8669CC)}
+@property --tone-16{syntax:"&lt;color&gt;";inherits:true;initial-value:#279D8A}
+[fill="#279D8A"]{fill:var(--tone-16,#279D8A)}[stroke="#279D8A"]{stroke:var(--tone-16,#279D8A)}
+@property --tone-17{syntax:"&lt;color&gt;";inherits:true;initial-value:#83AE43}
+[fill="#83AE43"]{fill:var(--tone-17,#83AE43)}[stroke="#83AE43"]{stroke:var(--tone-17,#83AE43)}
+@property --tone-18{syntax:"&lt;color&gt;";inherits:true;initial-value:#8194A8}
+[fill="#8194A8"]{fill:var(--tone-18,#8194A8)}[stroke="#8194A8"]{stroke:var(--tone-18,#8194A8)}
+:root{animation:color-cycle 38400ms ease-in-out infinite}
+@keyframes color-cycle{0%,26%{--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}33.333333333333336%,59.333333333333336%{--tone-0:#FBF3EC;--tone-1:#EAD3CC;--tone-2:#1E0B0C;--tone-3:#7A5E5A;--tone-4:#9A0B10;--tone-5:#F1E2DD;--tone-6:#F7C6BF;--tone-7:#F08A80;--tone-8:#E1141A;--tone-9:#9A0B10;--tone-10:#67090D;--tone-11:#BB1217;--tone-12:#EB544C;--tone-13:#E1141A;--tone-14:#C47DDE;--tone-15:#D39C42;--tone-16:#5166BA;--tone-17:#0D927C;--tone-18:#9E7A86}66.66666666666667%,92.66666666666667%{--tone-0:#F1F8F3;--tone-1:#CBE5D2;--tone-2:#103721;--tone-3:#466757;--tone-4:#0B763D;--tone-5:#E2F1E6;--tone-6:#A9DFB7;--tone-7:#59BD7D;--tone-8:#14904E;--tone-9:#075D2E;--tone-10:#064921;--tone-11:#108744;--tone-12:#35A960;--tone-13:#14904E;--tone-14:#C56F4C;--tone-15:#2C83D5;--tone-16:#9F5FD2;--tone-17:#DFB83E;--tone-18:#70898B}100%{--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}}
+@media(prefers-reduced-motion:reduce){:root{animation:none!important;--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}}</style>
+<rect x="1" y="1" width="628" height="238" rx="8" fill="#F2F7FC" stroke="#CDDDEE" stroke-width="2"/>
+<rect x="36" y="29" width="13" height="13" rx="2" fill="#0649AB" /><text x="59" y="42" font-size="26" fill="#0C2441" font-weight="700">dich_vu_cong</text><path d="M579 42l14-14m-12 0h12v12" stroke="#0649AB" stroke-width="2" fill="none"/><g class="pop" style="--delay:0.24s"><text x="36" y="79" font-size="18" fill="#4C6682" >Analyzes Vietnamese public service feedback in</text><text x="36" y="101" font-size="18" fill="#4C6682" >a dashboard demo using synthetic data.</text></g><g class="pop" style="--delay:0.42s"><circle cx="42" cy="151" r="5" fill="#0649AB"/><text x="57" y="157" font-size="17" fill="#0C2441" >Python</text></g><g class="pop" style="--delay:0.56s"><rect x="36" y="182" width="163" height="32" rx="3" fill="#E2ECF7" /><text x="47" y="203" font-size="16" fill="#4C6682" >Vietnamese NLP</text></g><g class="pop" style="--delay:0.72s"><rect x="207" y="182" width="113" height="32" rx="3" fill="#E2ECF7" /><text x="218" y="203" font-size="16" fill="#4C6682" >Streamlit</text></g>
+</svg>

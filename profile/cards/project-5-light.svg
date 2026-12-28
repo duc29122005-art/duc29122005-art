@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 240" width="630" height="240" role="img" aria-labelledby="title">
+<title id="title">do_an_diabect2 — Compares diabetes risk estimates from XGBoost and Tabular ResNet in a web app. Python. Machine learning, FastAPI</title>
+<style>@font-face{font-family:JetBrains Mono;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+20,U+2e,U+32,U+41,U+42,U+43,U+46,U+47,U+49,U+4d,U+4e,U+50,U+52,U+54,U+58,U+5f,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6b,U+6c,U+6d,U+6e,U+6f,U+70,U+72,U+73,U+74,U+75,U+77,U+79}
+
+
+
+
+
+text{font-family:JetBrains Mono,monospace;font-variant-ligatures:none}
+.pop,.drop,.flip,.draw,.done,.name,.highlight,.sweep,.spark,.commit-row{animation-duration:12800ms;animation-iteration-count:infinite;animation-delay:var(--delay,0s);animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:fill-box;transform-origin:center}
+.pop{animation-name:pop}rect.pop,.name,.highlight{animation-name:cell}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}.done{animation-name:done}.sweep{animation-name:sweep;opacity:0}.spark{animation-name:spark;opacity:0}.commit-row{animation-name:commit-row}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.55)}5%,78%{opacity:1;transform:scale(1)}}
+@keyframes cell{0%,84%,100%{opacity:0;transform:scale(.3)}5%{opacity:1;transform:scale(1.18)}9%,78%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-26px)}5%{opacity:1;transform:translateY(2px)}9%,78%{opacity:1;transform:translateY(0)}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:scaleX(.04)}5%,78%{opacity:1;transform:scaleX(1)}}
+@keyframes draw{0%,84%,100%{opacity:0;transform:scaleY(.02)}5%,78%{opacity:1;transform:scaleY(1)}}
+@keyframes commit-row{0%,84%,100%{opacity:0;transform:translateX(-9px)}5%,78%{opacity:1;transform:translateX(0)}}
+@keyframes done{0%,84%,100%{opacity:0}8%,78%{opacity:1}}
+@keyframes spark{0%,23%,100%{opacity:0;transform:scale(.5)}4%,12%{opacity:1;transform:scale(1)}}
+@keyframes sweep{0%,19%{opacity:0;transform:translateX(0)}24%{opacity:.9}36%,100%{opacity:0;transform:translateX(var(--span))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.spark{display:none}}
+@property --tone-0{syntax:"&lt;color&gt;";inherits:true;initial-value:#F2F7FC}
+[fill="#F2F7FC"]{fill:var(--tone-0,#F2F7FC)}[stroke="#F2F7FC"]{stroke:var(--tone-0,#F2F7FC)}
+@property --tone-1{syntax:"&lt;color&gt;";inherits:true;initial-value:#CDDDEE}
+[fill="#CDDDEE"]{fill:var(--tone-1,#CDDDEE)}[stroke="#CDDDEE"]{stroke:var(--tone-1,#CDDDEE)}
+@property --tone-2{syntax:"&lt;color&gt;";inherits:true;initial-value:#0C2441}
+[fill="#0C2441"]{fill:var(--tone-2,#0C2441)}[stroke="#0C2441"]{stroke:var(--tone-2,#0C2441)}
+@property --tone-3{syntax:"&lt;color&gt;";inherits:true;initial-value:#4C6682}
+[fill="#4C6682"]{fill:var(--tone-3,#4C6682)}[stroke="#4C6682"]{stroke:var(--tone-3,#4C6682)}
+@property --tone-4{syntax:"&lt;color&gt;";inherits:true;initial-value:#0649AB}
+[fill="#0649AB"]{fill:var(--tone-4,#0649AB)}[stroke="#0649AB"]{stroke:var(--tone-4,#0649AB)}
+@property --tone-5{syntax:"&lt;color&gt;";inherits:true;initial-value:#E2ECF7}
+[fill="#E2ECF7"]{fill:var(--tone-5,#E2ECF7)}[stroke="#E2ECF7"]{stroke:var(--tone-5,#E2ECF7)}
+@property --tone-6{syntax:"&lt;color&gt;";inherits:true;initial-value:#A6CBFA}
+[fill="#A6CBFA"]{fill:var(--tone-6,#A6CBFA)}[stroke="#A6CBFA"]{stroke:var(--tone-6,#A6CBFA)}
+@property --tone-7{syntax:"&lt;color&gt;";inherits:true;initial-value:#5B9DF2}
+[fill="#5B9DF2"]{fill:var(--tone-7,#5B9DF2)}[stroke="#5B9DF2"]{stroke:var(--tone-7,#5B9DF2)}
+@property --tone-8{syntax:"&lt;color&gt;";inherits:true;initial-value:#1264DB}
+[fill="#1264DB"]{fill:var(--tone-8,#1264DB)}[stroke="#1264DB"]{stroke:var(--tone-8,#1264DB)}
+@property --tone-9{syntax:"&lt;color&gt;";inherits:true;initial-value:#073D99}
+[fill="#073D99"]{fill:var(--tone-9,#073D99)}[stroke="#073D99"]{stroke:var(--tone-9,#073D99)}
+@property --tone-10{syntax:"&lt;color&gt;";inherits:true;initial-value:#072D78}
+[fill="#072D78"]{fill:var(--tone-10,#072D78)}[stroke="#072D78"]{stroke:var(--tone-10,#072D78)}
+@property --tone-11{syntax:"&lt;color&gt;";inherits:true;initial-value:#105CCB}
+[fill="#105CCB"]{fill:var(--tone-11,#105CCB)}[stroke="#105CCB"]{stroke:var(--tone-11,#105CCB)}
+@property --tone-12{syntax:"&lt;color&gt;";inherits:true;initial-value:#3488F0}
+[fill="#3488F0"]{fill:var(--tone-12,#3488F0)}[stroke="#3488F0"]{stroke:var(--tone-12,#3488F0)}
+@property --tone-13{syntax:"&lt;color&gt;";inherits:true;initial-value:#327FFD}
+[fill="#327FFD"]{fill:var(--tone-13,#327FFD)}[stroke="#327FFD"]{stroke:var(--tone-13,#327FFD)}
+@property --tone-14{syntax:"&lt;color&gt;";inherits:true;initial-value:#D99A35}
+[fill="#D99A35"]{fill:var(--tone-14,#D99A35)}[stroke="#D99A35"]{stroke:var(--tone-14,#D99A35)}
+@property --tone-15{syntax:"&lt;color&gt;";inherits:true;initial-value:#8669CC}
+[fill="#8669CC"]{fill:var(--tone-15,#8669CC)}[stroke="#8669CC"]{stroke:var(--tone-15,#8669CC)}
+@property --tone-16{syntax:"&lt;color&gt;";inherits:true;initial-value:#279D8A}
+[fill="#279D8A"]{fill:var(--tone-16,#279D8A)}[stroke="#279D8A"]{stroke:var(--tone-16,#279D8A)}
+@property --tone-17{syntax:"&lt;color&gt;";inherits:true;initial-value:#83AE43}
+[fill="#83AE43"]{fill:var(--tone-17,#83AE43)}[stroke="#83AE43"]{stroke:var(--tone-17,#83AE43)}
+@property --tone-18{syntax:"&lt;color&gt;";inherits:true;initial-value:#8194A8}
+[fill="#8194A8"]{fill:var(--tone-18,#8194A8)}[stroke="#8194A8"]{stroke:var(--tone-18,#8194A8)}
+:root{animation:color-cycle 38400ms ease-in-out infinite}
+@keyframes color-cycle{0%,26%{--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}33.333333333333336%,59.333333333333336%{--tone-0:#FBF3EC;--tone-1:#EAD3CC;--tone-2:#1E0B0C;--tone-3:#7A5E5A;--tone-4:#9A0B10;--tone-5:#F1E2DD;--tone-6:#F7C6BF;--tone-7:#F08A80;--tone-8:#E1141A;--tone-9:#9A0B10;--tone-10:#67090D;--tone-11:#BB1217;--tone-12:#EB544C;--tone-13:#E1141A;--tone-14:#C47DDE;--tone-15:#D39C42;--tone-16:#5166BA;--tone-17:#0D927C;--tone-18:#9E7A86}66.66666666666667%,92.66666666666667%{--tone-0:#F1F8F3;--tone-1:#CBE5D2;--tone-2:#103721;--tone-3:#466757;--tone-4:#0B763D;--tone-5:#E2F1E6;--tone-6:#A9DFB7;--tone-7:#59BD7D;--tone-8:#14904E;--tone-9:#075D2E;--tone-10:#064921;--tone-11:#108744;--tone-12:#35A960;--tone-13:#14904E;--tone-14:#C56F4C;--tone-15:#2C83D5;--tone-16:#9F5FD2;--tone-17:#DFB83E;--tone-18:#70898B}100%{--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}}
+@media(prefers-reduced-motion:reduce){:root{animation:none!important;--tone-0:#F2F7FC;--tone-1:#CDDDEE;--tone-2:#0C2441;--tone-3:#4C6682;--tone-4:#0649AB;--tone-5:#E2ECF7;--tone-6:#A6CBFA;--tone-7:#5B9DF2;--tone-8:#1264DB;--tone-9:#073D99;--tone-10:#072D78;--tone-11:#105CCB;--tone-12:#3488F0;--tone-13:#327FFD;--tone-14:#D99A35;--tone-15:#8669CC;--tone-16:#279D8A;--tone-17:#83AE43;--tone-18:#8194A8}}</style>
+<rect x="1" y="1" width="628" height="238" rx="8" fill="#F2F7FC" stroke="#CDDDEE" stroke-width="2"/>
+<rect x="36" y="29" width="13" height="13" rx="2" fill="#0649AB" /><text x="59" y="42" font-size="26" fill="#0C2441" font-weight="700">do_an_diabect2</text><path d="M579 42l14-14m-12 0h12v12" stroke="#0649AB" stroke-width="2" fill="none"/><g class="pop" style="--delay:0.24s"><text x="36" y="79" font-size="18" fill="#4C6682" >Compares diabetes risk estimates from XGBoost</text><text x="36" y="101" font-size="18" fill="#4C6682" >and Tabular ResNet in a web app.</text></g><g class="pop" style="--delay:0.42s"><circle cx="42" cy="151" r="5" fill="#0649AB"/><text x="57" y="157" font-size="17" fill="#0C2441" >Python</text></g><g class="pop" style="--delay:0.56s"><rect x="36" y="182" width="183" height="32" rx="3" fill="#E2ECF7" /><text x="47" y="203" font-size="16" fill="#4C6682" >Machine learning</text></g><g class="pop" style="--delay:0.72s"><rect x="227" y="182" width="93" height="32" rx="3" fill="#E2ECF7" /><text x="238" y="203" font-size="16" fill="#4C6682" >FastAPI</text></g>
+</svg>

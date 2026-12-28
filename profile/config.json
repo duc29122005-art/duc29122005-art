@@ -22,6 +22,20 @@
   "stack": ["JavaScript", "Python", "Node.js", "React", "Three.js", "WebGL", "Git", "GitHub"],
   "projects": [
     {
+      "name": "movie-full-azaideptry",
+      "link": "https://github.com/duc29122005-art/movie-full-azaideptry",
+      "description": "Lets cinema owners manage showtimes and staff while admins manage theaters and films.",
+      "language": "C#",
+      "tags": ["Cinema management", "Role-based access"]
+    },
+    {
+      "name": "procon-2026",
+      "link": "https://github.com/duc29122005-art/procon-2026",
+      "description": "Runs multiple Hexudon solvers and automates matches from a desktop control panel.",
+      "language": "C++",
+      "tags": ["Hexudon", "Game algorithms"]
+    },
+    {
       "name": "procon-2025",
       "link": "https://github.com/duc29122005-art/procon-2025",
       "description": "Rotates tiles on grids up to 24×24 to bring matching numbers side by side.",

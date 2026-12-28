@@ -13,8 +13,8 @@ await readFile(new URL(`../${musicLink}`, here));
 const name = config.name.normalize('NFC');
 if (!name.trim() || [...name.replaceAll(' ', '')].length > 9) throw new Error('Set a header name of 1–9 letters.');
 if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(config.username)) throw new Error('Set a valid GitHub username.');
-if (!Array.isArray(config.stack) || config.stack.length > 16 || config.projects.length !== 4) {
-  throw new Error('Configure up to 16 tools and four projects.');
+if (!Array.isArray(config.stack) || config.stack.length > 16 || config.projects.length !== 6) {
+  throw new Error('Configure up to 16 tools and six projects.');
 }
 const data = await readFile(new URL('data/github.json', here), 'utf8').then(JSON.parse).catch(error => {
   if (error.code === 'ENOENT') return null;
@@ -404,7 +404,8 @@ ${body}
 })));
 
 const full = [100];
-const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full], [7, 49, 49], [9, 49, 49], [11, 19, 19, 19, 19, 19], [16, ...full], [17, ...full]];
+const rows = [[0, ...full], [1, ...full], [2, ...full], [3, 49, 49], [5, ...full], [6, ...full],
+  [7, 49, 49], [9, 49, 49], [11, 49, 49], [13, 19, 19, 19, 19, 19], [18, ...full], [19, ...full]];
 const readme = rows.map(([index, ...widths]) => `<p align="center">\n${widths.map((width, offset) => {
   const spec = cards[index + offset];
   const path = `profile/cards/${spec.id}`;
