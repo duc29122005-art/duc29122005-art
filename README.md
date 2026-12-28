@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent commits — newest first, UTC+7. 1bba11d duc29122005-art: add project (2026-12-28 16:48). 5155bcd duc29122005-art: Update featured projects (2026-12-28 16:17). 63a0f08 procon-2025: first commit (2026-12-28 16:11). 4f5cd3e procon-2026: first commit (2026-12-28 16:07)" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent commits — newest first, UTC+7. 29f7301 duc29122005-art: Fix duplicate project cards caused by image caching (2026-12-28 16:50). 1bba11d duc29122005-art: add project (2026-12-28 16:48). 5155bcd duc29122005-art: Update featured projects (2026-12-28 16:17). 63a0f08 procon-2025: first commit (2026-12-28 16:11)" width="100%"></picture>
 </p>
 
 <p align="center">
