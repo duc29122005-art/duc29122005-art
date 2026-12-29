@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent commits — newest first, UTC+7. 29f7301 duc29122005-art: Fix duplicate project cards caused by image caching (2026-12-28 16:50). 1bba11d duc29122005-art: add project (2026-12-28 16:48). 5155bcd duc29122005-art: Update featured projects (2026-12-28 16:17). 63a0f08 procon-2025: first commit (2026-12-28 16:11)" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent commits — newest first, UTC+7. 3397b68 christmas_computer-vision: Update README.md (2026-12-28 17:02). ad9f867 christmas_computer-vision: first commit (2026-12-28 16:59). beb12bf procon-2025: Update README.md (2026-12-28 16:57). 1cced5b procon-2025: Update README.md (2026-12-28 16:53)" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats. Commits 81, PRs 0, Issues 0, Stars 1, Repos 14." width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages by bytes. C++ 46%, Python 40%, C# 5%, JavaScript 4%, TypeScript 2%, Other 3%." width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats. Commits 86, PRs 0, Issues 0, Stars 1, Repos 15." width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages by bytes. C++ 46%, Python 40%, C# 5%, JavaScript 4%, HTML 2%, Other 3%." width="49%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 95 total. Current streak: 1 days (2026-12-28). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak. 101 total. Current streak: 1 days (2026-12-28). Longest streak: 2 days (2026-03-27 – 2026-03-28)." width="100%"></picture>
 </p>
 
 <p align="center">
